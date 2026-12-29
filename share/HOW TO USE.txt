@@ -1,0 +1,67 @@
+WUKONG DEATH COUNTER
+====================
+
+1. Put "Wukong Death Counter.exe" in its own folder (it saves deaths.json next to itself).
+2. Double-click it. A gold counter appears in the top-right corner.
+   - Windows may say "Windows protected your PC": click "More info" > "Run anyway".
+3. In Black Myth: Wukong, set Display Mode to Borderless or Windowed
+   (exclusive fullscreen hides every overlay).
+
+TO CLOSE IT
+Right-click "Wukong Death Counter" in the taskbar > Close window.
+Clicking it opens a small window with buttons (show/hide, move, OBS link,
+quit). Minimise that window to keep the counter; closing it quits.
+Updating from an older version? Close the old one first, in Task Manager
+if it won't close.
+
+UPDATES
+The counter looks for a new version on GitHub when it starts. If there is
+one, click the counter in the taskbar and press "Update to version ...".
+It downloads, replaces itself and reopens; your settings are kept.
+https://github.com/Tetroner9/WukongDeathCounter
+
+IT COUNTS BY ITSELF
+The game keeps its own death count in your save file. The counter finds the
+save you are playing (Steam) and shows that number, updating a moment after
+the game saves following a death. Your save is only read, never changed.
+  - The big number = your character's all-time deaths, as the game records them.
+  - SESSION        = deaths since you opened the counter.
+  - CHAPTER        = deaths in the chapter you last died in (counted per
+                     playthrough, so it starts again in New Game+).
+If it can't find your save, it switches to manual counting (F8 below).
+
+SHOW IT ON STREAM (OBS)
+Game Capture only shows the game, so add the counter as its own source:
+  1. Start the death counter first, then OBS.
+  2. In OBS, under Sources: + > Browser > OK.
+  3. URL:     http://127.0.0.1:8717
+     Width:   460
+     Height:  312
+     Leave "Local file" unticked. Click OK.
+  4. Drag it above Game Capture in the list, then place and resize it.
+The background is clear, so there is nothing to crop. It only works on the
+PC the counter runs on.
+  - Blank? The counter wasn't running when OBS loaded it. Start the counter,
+    then click the source and press Refresh.
+  - F9 hides the counter on your screen only. It stays on stream; use the eye
+    icon in OBS to hide it there.
+  - To copy the link: F10, right-click the counter, "Copy OBS link".
+
+HOTKEYS
+  F8              +1 death (manual counting only)
+  Shift+F8        undo (manual counting only, this session's deaths)
+  F9              show / hide
+  F10             unlock to move: drag it, mouse wheel = size,
+                  right-click = menu (lock, OBS link, quit). F10 again to lock.
+  Ctrl+Shift+F10  quit
+
+Position and size are remembered. Mouse clicks pass through the counter
+while it is locked.
+
+SETTINGS (deaths.json, edit in Notepad while the counter is closed)
+  "mode": "manual"   always count by hand instead of reading the save
+  "total"            the manual count (there is no reset button)
+  "save_dirs"        extra folders to look for saves in, if yours isn't found
+  "stream_port"      number at the end of the OBS link (0 = no OBS link)
+  "check_updates"    false = don't look for updates when it starts
+  "hotkeys"          change keys, e.g. "F7", "ctrl+alt+D", "num5", "pause"
